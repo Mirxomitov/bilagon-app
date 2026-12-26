@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <base href="/bilagon-app/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Bilagʻon</title>
+  <meta name="description" content="Ingliz, rus, nemis va koreys tili soʻzlarini oʻyin orqali oʻrganing. Bepul.">
+  <meta property="og:title" content="Bilagʻon">
+  <meta property="og:description" content="Ingliz, rus, nemis va koreys tili soʻzlarini oʻyin orqali oʻrganing. Bepul.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Bilagʻon">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="first_page.css">
+  <!-- At once, not one after another: some networks are slow to connect. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="telegram-web-app.js" as="script">
+</head>
+<body>
+  <main id="courses" hidden>
+    <h1>Qaysi tilni oʻrganasiz?</h1>
+    <div class="cards">
+      <button data-course="en"><img loading="lazy" src="assets/assets/courses/en/mascot/wave.webp" alt=""><b>Ingliz tili</b><span>English</span></button>
+      <button data-course="ru"><img loading="lazy" src="assets/assets/courses/ru/mascot/wave.webp" alt=""><b>Rus tili</b><span>Русский</span></button>
+      <button data-course="de"><img loading="lazy" src="assets/assets/courses/de/mascot/wave.webp" alt=""><b>Nemis tili</b><span>Deutsch</span></button>
+      <button data-course="ko"><img loading="lazy" src="assets/assets/courses/ko/mascot/wave.webp" alt=""><b>Koreys tili</b><span>한국어</span></button>
+    </div>
+  </main>
+  <div id="splash" hidden>
+    <img alt="">
+    <p id="loading">Yuklanmoqda…</p>
+    <div id="failed" hidden>
+      <p>Ilova yuklanmadi. Internetni tekshirib, qayta urinib koʻring.</p>
+      <button onclick="location.reload()">Qayta urinish</button>
+    </div>
+  </div>
+  <div id="app"></div>
+  <script src="mini_app.js"></script>
+</body>
+</html>

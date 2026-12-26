@@ -1,0 +1,155 @@
+/* What is seen before Flutter starts: the choice of a course, then the mascot.
+   Colors are those of design/DESIGN.md and lib/utils/app_colors/app_colors.dart. */
+@font-face {
+  font-family: Nunito;
+  font-weight: 700;
+  src: url(assets/assets/fonts/nunito/Nunito-Bold.ttf);
+}
+@font-face {
+  font-family: Nunito;
+  font-weight: 800;
+  src: url(assets/assets/fonts/nunito/Nunito-ExtraBold.ttf);
+}
+
+:root {
+  --background: #fafafc;
+  --card: #ffffff;
+  --text: #1f1b4d;
+  --border: #d3cee8;
+  color-scheme: light;
+}
+:root.dark {
+  --background: #14112e;
+  --card: #211d45;
+  --text: #f4f2ff;
+  --border: #4f478a;
+  color-scheme: dark;
+}
+
+[data-course='en'] { --brand: #6c3aed; --brand-dark: #b79cff; --soft: #e9e6ff; }
+[data-course='ru'] { --brand: #1d64d8; --brand-dark: #93b9f8; --soft: #e9f0fc; }
+[data-course='de'] { --brand: #0e7c74; --brand-dark: #6fd6ce; --soft: #e9fcfb; }
+[data-course='ko'] { --brand: #cf2676; --brand-dark: #f59ac4; --soft: #fbeaf2; }
+
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: Nunito, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+[hidden] { display: none !important; }
+
+#courses {
+  box-sizing: border-box;
+  min-height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  /* The variables are set by Telegram's script. */
+  padding:
+    calc(24px + var(--tg-safe-area-inset-top, 0px) + var(--tg-content-safe-area-inset-top, 0px))
+    16px
+    calc(24px + max(env(safe-area-inset-bottom), var(--tg-safe-area-inset-bottom, 0px)));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+#courses h1 {
+  margin: 0 0 24px;
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cards button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 8px;
+  border: 2px solid var(--border);
+  border-bottom-width: 6px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 110ms, border-bottom-width 110ms, margin-bottom 110ms;
+}
+/* The 3D edge goes down with the button; nothing around it moves. */
+.cards button:active {
+  transform: translateY(4px);
+  border-bottom-width: 2px;
+  margin-bottom: 4px;
+  border-color: var(--brand);
+  transition-duration: 40ms;
+}
+.cards button:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.cards img { width: 100%; max-width: 128px; aspect-ratio: 1; object-fit: contain; }
+.cards b { margin-top: 8px; font-size: 18px; font-weight: 800; }
+.cards span { font-size: 15px; font-weight: 700; color: var(--brand); }
+.dark .cards span { color: var(--brand-dark); }
+
+/* The same picture, size and color as the app's own first screen. */
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--soft);
+}
+#splash img { width: 220px; height: 220px; animation: breathe 1.6s ease-in-out infinite; }
+/* Only for whoever waits; a fast start never shows it. */
+#loading {
+  position: absolute;
+  bottom: calc(15% + env(safe-area-inset-bottom));
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  color: #1f1b4d;
+  animation: appear 300ms 2s backwards;
+}
+#loading::after {
+  content: '';
+  display: block;
+  width: 160px;
+  height: 8px;
+  margin: 12px auto 0;
+  border-radius: 4px;
+  background: linear-gradient(90deg, transparent 0 50%, var(--brand) 50%) 0 / 200% #ffffff;
+  animation: load 1.4s linear infinite;
+}
+#failed { padding: 0 32px; text-align: center; font-weight: 700; color: #1f1b4d; }
+#failed button {
+  min-height: 52px;
+  padding: 0 32px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--brand);
+  color: #ffffff;
+  font: inherit;
+  font-size: 17px;
+}
+@keyframes breathe { 50% { transform: scale(1.04); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes load { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #splash img { animation: none; }
+  .cards button { transition: none; }
+}
+
+/* On a computer the app keeps the shape of a phone. */
+#app { height: 100%; }
+@media (min-width: 700px) and (min-aspect-ratio: 1) {
+  #app { width: min(100vw, 62vh); min-width: 400px; margin: 0 auto; }
+}
